@@ -1,4 +1,4 @@
-// Operações suportadas: adição (+), subtração (-), multiplicação (*) e divisão (/).
+// Operações suportadas: adição (+), subtração (-), multiplicação (*), divisão (/), módulo (%), potência (^) e raiz quadrada (sqrt ou √).
 function addition(a, b) {
   return a + b;
 }
@@ -26,7 +26,12 @@ function modulo(a, b) {
 }
 
 function power(base, exponent) {
-  return base ** exponent;
+  const result = base ** exponent;
+  if (!Number.isFinite(result)) {
+    throw new Error('O resultado não é um número finito.');
+  }
+  return result;
+>>>>>>> origin/copilot/adicionar-funcoes-calculadora
 }
 
 function squareRoot(n) {
@@ -41,26 +46,28 @@ const operations = {
   '-': subtraction,
   '*': multiplication,
   '/': division,
+  '%': modulo,
+  '^': power,
 };
 
 function main(args) {
-  if (args.length !== 3 || !Object.hasOwn(operations, args[1])) {
-    throw new Error('Uso: node src/calculator.js <número> <+|-|*|/> <número> (coloque * entre aspas)');
+  const isSquareRoot = args.length === 2 && (args[0] === 'sqrt' || args[0] === '√');
+  if (!isSquareRoot && (args.length !== 3 || !Object.hasOwn(operations, args[1]))) {
+    throw new Error('Uso: node src/calculator.js <número> <+|-|*|/|%|^> <número> ou <sqrt|√> <número> (coloque * entre aspas)');
   }
 
-  const [first, operator, second] = args;
+  const operands = isSquareRoot ? [args[1]] : [args[0], args[2]];
   const numberPattern = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
-  if (!numberPattern.test(first) || !numberPattern.test(second)) {
+  if (!operands.every(operand => numberPattern.test(operand))) {
     throw new Error('Os operandos devem ser números válidos.');
   }
 
-  const a = Number(first);
-  const b = Number(second);
-  if (!Number.isFinite(a) || !Number.isFinite(b)) {
+  const numbers = operands.map(Number);
+  if (!numbers.every(Number.isFinite)) {
     throw new Error('Os operandos devem ser números finitos.');
   }
 
-  const result = operations[operator](a, b);
+  const result = isSquareRoot ? squareRoot(numbers[0]) : operations[args[1]](...numbers);
   if (!Number.isFinite(result)) {
     throw new Error('O resultado não é um número finito.');
   }
