@@ -1,4 +1,5 @@
 // Operações suportadas: adição (+), subtração (-), multiplicação (*), divisão (/), módulo (%), potência (^) e raiz quadrada (sqrt ou √).
+//
 function addition(a, b) {
   return a + b;
 }
