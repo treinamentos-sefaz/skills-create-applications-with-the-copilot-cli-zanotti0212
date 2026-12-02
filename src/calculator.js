@@ -31,7 +31,6 @@ function power(base, exponent) {
     throw new Error('O resultado não é um número finito.');
   }
   return result;
->>>>>>> origin/copilot/adicionar-funcoes-calculadora
 }
 
 function squareRoot(n) {
