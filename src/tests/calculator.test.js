@@ -1,6 +1,6 @@
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
-const { addition, subtraction, multiplication, division } = require('../calculator');
+const { addition, subtraction, multiplication, division, modulo, power, squareRoot } = require('../calculator');
 
 describe('addition', () => {
   it('soma os valores do exemplo', () => {
@@ -60,5 +60,60 @@ describe('division', () => {
     assert.throws(() => division(1, 0), /Divisão por zero/);
     assert.throws(() => division(1, -0), /Divisão por zero/);
     assert.throws(() => division(0, 0), /Divisão por zero/);
+  });
+});
+
+describe('modulo', () => {
+  it('retorna o resto do exemplo 5 % 2', () => {
+    assert.equal(modulo(5, 2), 1);
+  });
+
+  it('trata divisível, zero, negativos e decimais', () => {
+    assert.equal(modulo(10, 5), 0);
+    assert.equal(modulo(0, 5), 0);
+    assert.equal(modulo(-5, 2), -1);
+    assert.equal(modulo(5, -2), 1);
+    assert.equal(modulo(5.5, 2), 1.5);
+  });
+
+  it('rejeita módulo por zero', () => {
+    assert.throws(() => modulo(1, 0), /Módulo por zero/);
+    assert.throws(() => modulo(1, -0), /Módulo por zero/);
+  });
+});
+
+describe('power', () => {
+  it('eleva os valores do exemplo 2 ^ 3', () => {
+    assert.equal(power(2, 3), 8);
+  });
+
+  it('trata expoente zero, negativo, fracionário e base negativa', () => {
+    assert.equal(power(5, 0), 1);
+    assert.equal(power(0, 0), 1);
+    assert.equal(power(2, -2), 0.25);
+    assert.equal(power(9, 0.5), 3);
+    assert.equal(power(-2, 3), -8);
+    assert.equal(power(-2, 2), 4);
+  });
+
+  it('retorna NaN para raiz par de base negativa', () => {
+    assert.ok(Number.isNaN(power(-8, 0.5)));
+  });
+});
+
+describe('squareRoot', () => {
+  it('calcula a raiz do exemplo √16', () => {
+    assert.equal(squareRoot(16), 4);
+  });
+
+  it('trata zero, decimais e números não quadrados perfeitos', () => {
+    assert.equal(squareRoot(0), 0);
+    assert.equal(squareRoot(0.25), 0.5);
+    assert.ok(Math.abs(squareRoot(2) - 1.41421356) < 1e-8);
+  });
+
+  it('rejeita números negativos', () => {
+    assert.throws(() => squareRoot(-1), /negativo/);
+    assert.throws(() => squareRoot(-0.0001), /negativo/);
   });
 });
